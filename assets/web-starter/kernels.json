@@ -1,0 +1,7 @@
+{
+  "kernels": [
+    { "name": "axpy", "params": ["a", "x", "y"], "expr": "a*x + y" },
+    { "name": "norm2", "params": ["x", "y"], "expr": "sqrt(x^2 + y^2)" },
+    { "name": "clamped", "params": ["v", "lo", "hi"], "expr": "max(lo, min(hi, v))" }
+  ]
+}

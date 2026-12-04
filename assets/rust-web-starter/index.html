@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rust-first 高性能网站</title>
+    <style>
+      body { font: 14px/1.6 system-ui, sans-serif; margin: 2rem; color: #222; }
+      button { padding: .5rem 1rem; font-size: 14px; cursor: pointer; }
+      pre { background: #f5f5f5; padding: 1rem; border-radius: 6px; min-height: 4rem; }
+      .muted { color: #666; }
+    </style>
+  </head>
+  <body>
+    <h1>Rust-first 高性能网站</h1>
+    <p class="muted">全部逻辑在 Rust 中实现，TypeScript 仅 5 行 bootstrap。</p>
+    <button id="run">运行 1,000,000 次 axpy</button>
+    <pre id="out">等待运行…</pre>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

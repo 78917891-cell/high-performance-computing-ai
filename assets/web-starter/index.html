@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Perf-First Web Starter</title>
+    <style>
+      body { font: 14px/1.6 system-ui, sans-serif; margin: 2rem; color: #222; }
+      button { padding: .5rem 1rem; font-size: 14px; cursor: pointer; }
+      pre { background: #f5f5f5; padding: 1rem; border-radius: 6px; }
+      .muted { color: #666; }
+    </style>
+  </head>
+  <body>
+    <h1>TypeScript + WASM 高性能起点</h1>
+    <p class="muted">重计算在 Web Worker 中执行，主线程只负责 UI。</p>
+    <button id="run">运行 1,000,000 次 axpy</button>
+    <pre id="out">结果会显示在这里…</pre>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
