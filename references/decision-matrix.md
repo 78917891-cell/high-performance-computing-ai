@@ -8,6 +8,7 @@
 | --- | --- |
 | iOS、macOS | Swift，必要时 Objective-C |
 | Android、车机 | Kotlin，必要时 Java/C++ |
+| HarmonyOS（鸿蒙） | ArkTS 为主（官方"ArkTS 优先"）；高性能用 C/C++（NDK + NAPI）；AI 原生可选仓颉（Cangjie），支持与 ArkTS 同工程混合开发 |
 | 单片机、嵌入式、驱动 | C，安全关键场景加 Rust |
 | FPGA、ASIC、芯片加速 | Verilog、SystemVerilog、VHDL、Chisel |
 | GPU/CUDA | CUDA C++、C++；ROCm 等按硬件接入 |
@@ -39,6 +40,7 @@
 | 3A/自研引擎 | C++，图形 API 和主机 SDK 按平台接入 |
 | iOS | Swift/Objective-C |
 | Android | Kotlin/Java，NDK 热点使用 C++ |
+| HarmonyOS | ArkTS 承载上层业务与声明式 UI；C/C++（NDK + NAPI）承载音视频编解码、加解密、离线推理、图形计算、传感器低延迟采集等热点；AI 原生应用可选仓颉 |
 | 嵌入式/驱动 | C，特殊安全场景加入 Rust |
 
 ## 三、选型决策顺序
@@ -61,6 +63,7 @@
 - 想要游戏：Unity → C# + C++ 热点；3A → C++ + 平台 SDK。
 - 想要安全关键：C + Rust（内存安全部分），认证场景按标准选 C/C++/Ada。
 - 想要语言服务/编译器：Rust/C++ + Tree-sitter/LLVM。
+- 想要鸿蒙应用：ArkTS 做 UI 与业务，C/C++（NDK + NAPI）做音视频/加解密/推理等热点，AI 原生可上仓颉；Rust 非官方支持，不要推荐。
 
 ## 五、Web 方向"性能最高"硬约束
 
