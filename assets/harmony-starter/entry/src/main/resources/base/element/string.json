@@ -1,0 +1,16 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "Entry module: ArkTS UI + C++ NDK kernel"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "Main ability of PerfHarmony"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "PerfHarmony"
+    }
+  ]
+}

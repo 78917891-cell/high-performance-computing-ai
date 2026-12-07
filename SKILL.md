@@ -1,6 +1,6 @@
 ---
 name: perf-first-stack
-description: 性能优先的语言选型与 Rust-first 高性能 Web 构建技能。当需要在网站/应用开发中做语言与技术栈选型、要求用性能最高的语言实现网站、把主体逻辑与计算交给 Rust/WASM、生成 WASM 模块、或搭建 Rust + TypeScript 薄壳项目时使用。强制规则：网站主体逻辑用 Rust 实现，TypeScript 仅作 bootstrap 薄壳。包含两张完整选型矩阵、Web 性能手册、Rust 主体项目模板、零依赖 WASM 编译器（fallback）与工具链安装脚本。适用于"用什么语言最快""用性能最高的语言做网站""用 Rust 实现网站""附带编译器"等需求。
+description: 性能优先的语言选型与 Rust-first 高性能 Web 构建技能。当需要在网站/应用开发中做语言与技术栈选型、要求用性能最高的语言实现网站、把主体逻辑与计算交给 Rust/WASM、生成 WASM 模块、搭建 Rust + TypeScript 薄壳项目，或做鸿蒙（HarmonyOS）ArkTS + C++ NDK 选型与脚手架时使用。强制规则：网站主体逻辑用 Rust 实现，TypeScript 仅作 bootstrap 薄壳；鸿蒙不套用该规则，按官方 ArkTS 优先 + C/C++ 热点 + 仓颉可选。适用于"用什么语言最快""用性能最高的语言做网站""用 Rust 实现网站""鸿蒙怎么选语言""附带编译器"等需求。
 agent_created: true
 ---
 
@@ -87,6 +87,15 @@ python scripts/wasm_kernel.py kernels.json -o public/kernels.wasm --gen-ts src/w
 
 DSL 表达式支持 `+ - * / ^`、一元负号，函数 `sqrt/abs/neg/min/max`，全部 f64。详细语法见 `references/web-perf-playbook.md`。
 
+**鸿蒙（HarmonyOS）方向（不套用 Rust-first）：**
+
+```bash
+python scripts/init_harmony_project.py ./my-harmony-app
+python scripts/check_harmony_toolchain.py --check
+```
+
+加载 `references/harmony-playbook.md`。铁律：**ArkTS 承载 UI 与业务，C/C++（NDK + NAPI）只承载确认过的热点，仓颉可选，Rust 不得推荐**。生成后必须在 DevEco Studio 中打开、配置签名并实际构建；未装 SDK 时如实说明"结构未经编译验证"。
+
 ### 第 4 步：如实验证
 
 - `compiler.py` 与 `wasm_kernel.py` 使用真实进程退出码，成功 `BUILD OK`/`GREEN`，失败 `BUILD FAILED`/`RED` 与具体退出码。**禁止把失败说成成功**。
@@ -105,6 +114,10 @@ DSL 表达式支持 `+ - * / ^`、一元负号，函数 `sqrt/abs/neg/min/max`�
 - `scripts/setup_rust_toolchain.py` — 工具链检测与可选安装，含磁盘空间检查。
 - `assets/rust-web-starter/` — **Rust 主体网站模板**（全部逻辑在 Rust，TS 薄壳）。
 - `assets/web-starter/` — 零依赖原型模板。
+- `references/harmony-playbook.md` — 鸿蒙手册：官方语言立场、ArkTS 与 C++ 分工判断、NAPI 边界规则、仓颉适用场景、构建与验证清单、常见坑。
+- `scripts/init_harmony_project.py` — **鸿蒙项目脚手架**（ArkTS + C++ NDK，含 ohosTest）。
+- `scripts/check_harmony_toolchain.py` — 鸿蒙工具链只读检测（hvigorw/ohpm/hdc/DevEco；不自动安装）。
+- `assets/harmony-starter/` — 鸿蒙 Stage 模型工程模板：`Index.ets`（ArkUI）+ `napi_init.cpp`（NAPI 内核）+ CMake + 单元测试。
 
 ## 仓库 / 打包说明
 

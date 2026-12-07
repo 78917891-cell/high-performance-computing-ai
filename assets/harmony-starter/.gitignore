@@ -1,0 +1,12 @@
+# DevEco Studio / hvigor
+.hvigor/
+.idea/
+build/
+*.hap
+*.hsp
+*.har
+local.properties
+oh_modules/
+node_modules/
+.DS_Store
+*.log
